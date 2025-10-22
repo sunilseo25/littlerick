@@ -1,0 +1,84 @@
+<div class="lp2-2collogo">
+  <div class="page-width">
+    <div class="row-flex">
+      {% if section.settings.image %}
+        <div class="col-41">
+            <img src="{{ section.settings.image | image_url: width: 1000 }}" class="" alt="Little Rick Logo">
+        </div>
+      {% endif %}
+      <div class="col-81">
+        <h2>{{ section.settings.heading }}</h2>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .lp2-2collogo {
+    padding: 8rem 0;
+  }
+  .lp2-2collogo .row-flex {
+    display: flex;
+    flex-wrap: nowrap;
+    flex-direction: row;
+    align-items: center;
+    gap: 2.5rem;
+    justify-content: center;
+  }
+  .lp2-2collogo .col-4 {
+    width: 33.3333%;
+  }
+  .lp2-2collogo .col-8 {
+    width: 66.6667%;
+  }
+  .lp2-2collogo h2 {
+    color: #000;
+    font-size: 4rem;
+    font-weight: 700;
+  }
+  .lp2-2collogo img {
+    max-width: 100%;
+    height: auto;
+    margin: auto;
+    display: block;
+  }
+  @media (max-width: 768px) {
+    .lp2-2collogo .col-8, .lp2-2collogo .col-4 {
+      width: 100%;
+      text-align:center;
+    }
+    .lp2-2collogo h2 {
+      text-align: center;
+    }
+
+    /*Added for responsiveness - delete only if it overrides other css files*/
+    .lp2-2collogo .row-flex {
+      flex-direction: column;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "LP2 2 Col Logo",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Leaving? That’s fine.<br>But we’ll still be here actually working."
+    }
+  ],
+  "presets": [
+    {
+      "name": "LP2 2 Col Logo",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}

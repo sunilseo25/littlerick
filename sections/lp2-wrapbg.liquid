@@ -1,0 +1,86 @@
+<div class="lp2-wrapbg">
+  <div class="page-width">
+    <div class="lp2-wrapbg-card-bg" style="background-image: url('{{ section.settings.image | image_url: width: 1000 }}');">
+      <div class="lp2-wrapbg-card">
+        <h2>{{ section.settings.heading }}</h2>
+        {{ section.settings.paragraph }}
+         {{ section.settings.paragraph_2 }}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .lp2-wrapbg-section {
+    padding: 8rem 0;
+  }
+ .lp2-wrapbg-card-bg {
+    width: 100%;
+    background-size: cover;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+    border-radius: 1.6rem;
+    padding: 8rem;
+    display: block;
+    margin: auto;
+  }
+  .lp2-wrapbg-card {
+    width: 50%;
+    display: block;
+    margin: auto;
+    text-align: center;
+    padding: 4rem;
+  }
+  .lp2-wrapbg h2 {
+    color: #000;
+    font-size: 3.4rem;
+    font-weight: 700;
+  }
+  @media (max-width: 768px) {
+    .lp2-wrapbg-card-bg {
+      width: 100%;
+      padding: 6rem 2rem;
+    }
+    .lp2-wrapbg-card {
+      width: 100%;
+      padding: 0;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "LP2 Wrapper Bg",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Background Image"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "We Don’t Expect You to Just Believe Us"
+    },
+    {
+      "type": "richtext",
+      "id": "paragraph",
+      "label": "Paragraph",
+      "default": "<p>Independently lab-tested for purity and effect</p><p>Compliant where hemp-derived THC is allowed — always under 0.3% delta-9, and always the real deal 86% of surveyed users reported feeling effects in 10-30 minutes 91% of first-time US buyers reorder</p><p>Zero celebrity co-signs, zero fluff</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "paragraph_2",
+      "label": "Paragraph",
+      "default": "<p>We’re backed by people who read the labels before they sip.</p>"
+    }
+  ],
+  "presets": [
+    {
+      "name": "LP2 Wrapper Bg",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}

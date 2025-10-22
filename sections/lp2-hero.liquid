@@ -1,0 +1,143 @@
+<div class="lp2-hero">
+  <div class="page-width">
+    <div class="lp2-img-content">
+      <h1>{{ section.settings.headline }}</h1>
+      {{ section.settings.paragraph }}
+    </div>
+    <div class="flex-row">
+      <div class="col-4">
+        <img src="{{ section.settings.image_1 | img_url: 'master' }}" class="lp2-img-hero" alt="Little Rick Drinks">
+      </div>
+      <div class="col-4">
+        <img src="{{ section.settings.image_2 | img_url: 'master' }}" class="lp2-img-hero" alt="Little Rick Drinks">
+      </div>
+      <div class="col-4">
+        <img src="{{ section.settings.image_3 | img_url: 'master' }}" class="lp2-img-hero" alt="Little Rick Drinks">
+      </div>
+    </div>
+    <div class="lp2-img-content">
+      <div class="lp2-subheading">{{ section.settings.subheading_2 }}</div>
+      {{ section.settings.paragraph_2 }}
+    </div>
+  </div>
+</div>
+{% stylesheet %}
+.lp2-hero {
+  position: relative;
+}
+.lp2-hero .flex-row {
+    display: flex;
+    flex-wrap: nowrap;
+    flex-direction: row;
+    align-items: center;
+    gap: 0;
+}
+ .lp2-hero .col-4 {
+    width: 33%;
+}
+.lp2-img-hero {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: auto;
+}
+/* .lp2-img-content {
+  position: absolute;
+  top: 8rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+} */
+.lp2-hero h1 {
+  color: #000;
+  font-size: 4rem;
+  font-weight: 700;
+  text-align: center;
+}
+.lp2-hero .lp2-subheading h2 {
+  font-weight: 700;
+  font-size: 3.2rem;
+  text-align: center;
+  color: #000;
+}
+.lp2-hero p {
+  color: #000;
+  font-size: 1.4rem;
+  margin-top: 1rem;
+  text-align: center;
+  font-weight: 600;
+}
+  /* @media (max-width: 768px) {
+    .lp2-img-content {
+      top: 0;
+      width: 95%;
+      position: relative;
+    }
+    .lp2-hero h1 {
+      font-size: 3rem;
+      color: #000;
+    }
+    .lp2-hero .subheading {
+      font-size: 1.6rem;
+      color: #000;
+    }
+    .lp2-hero p {
+      color: #000;
+    }
+  } */
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "LP2 Hero Banner",
+  "tag": "section",
+  "class": "hero-banner",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Image 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "Image 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_3",
+      "label": "Image 3"
+    },
+    {
+      "type": "text",
+      "id": "headline",
+      "label": "Headline",
+      "default": "You’ve Tried THC Drinks That Do Nothing. This Isn’t That."
+    },
+    {
+      "type": "richtext",
+      "id": "subheading_2",
+      "label": "Subheading",
+      "default": "<h2>Little Rick isn’t that.</h2>"
+    },
+    {
+      "type": "richtext",
+      "id": "paragraph",
+      "label": "Paragraph 1",
+      "default": "<p>You know the type. Light on THC, heavy on moodboard. A couple milligrams of something — you’re not sure what — and a flavor that tastes like regret. Wait. Still waiting. Maybe you feel something. Maybe it’s just the price tag.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "paragraph_2",
+      "label": "Paragraph 2",
+      "default": "<p>This is the drink that lands — not hard, not hazy — just enough to knock the edge off without knocking you over. And no, it’s not trying to “calm” you. It’s trying to do something real, and taste good doing it. Which, in this market is… kinda radical.</p>"
+    }
+  ],
+  "presets": [
+    {
+      "name": "LP2 Hero Banner"
+    }
+  ]
+}
+{% endschema %}

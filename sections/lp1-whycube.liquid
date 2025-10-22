@@ -1,0 +1,292 @@
+{% stylesheet %}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{% endstylesheet %}
+
+<div class="section-{{ section.id }}-padding scroll-trigger aos-animate">
+  <div class="ww_section_title scroll-trigger aos-animate">
+    <h2 class="fs-64 mt-0">WHY WE ARE RATED #1 IN THE UK</h2>
+    <div id="shopify-section-product-nutritionals scroll-trigger aos-animate" class="shopify-section">
+      <section class="rtnu-nutritional-highlights" style="--nutritionalHighlightsBg: #FFFFFF">
+        <img
+          class="nutritional-highlights__bg"
+          loading="lazy"
+          src="https://cdn.shopify.com/s/files/1/0226/9934/3944/files/ezgif-4-d754c8caf5.gif?v=1712070228"
+          alt=""
+          width="150"
+          height="150"
+        >
+
+        <div class="wayfx-wrapper scroll-trigger aos-animate">
+          <div class="rtnu-grid scroll-trigger aos-animate">
+            <div class="rtnu-grid__item scroll-trigger aos-animate">
+              <h3 class="fs-2 fw-bold">Effectiveness</h3>
+              <p>Highly effective, due to the entourage effect & the only one available in the UK.</p>
+            </div>
+            <div class="rtnu-grid__item scroll-trigger aos-animate">
+              <h3 class="fs-2 fw-bold">No hangovers, no regrets</h3>
+              <p>
+                Relax with an after-work treat, with a little something, without feeling like you've been hit by a
+                truck.
+              </p>
+            </div>
+            <div class="rtnu-grid__item scroll-trigger animate--slide-in">
+              <h3 class="fs-2 fw-bold">Great taste</h3>
+              <p>
+                Little Rick is delicious, don't just drink it for effect but let your mouth embark on pleasureable
+                rollercoaster.
+              </p>
+            </div>
+            <div class="rtnu-grid__item scroll-trigger aos-animate">
+              <h3 class="fs-2 fw-bold">No shame, no guilt</h3>
+              <p>
+                Real fruit juice, natural flavours, organic hemp, never preservatives whilst still looking cool at
+                parties.
+              </p>
+            </div>
+            <div class="rtnu-grid__item scroll-trigger aos-animate"></div>
+            <div class="rtnu-grid__item scroll-trigger aos-animate"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+  <div class="btn-div">
+    {%- if section.settings.button_label != blank -%}
+            <a
+              {% if section.settings.link %}
+                href="{{ section.settings.link }}"
+              {% else %}
+                role="link" aria-disabled="true"
+              {% endif %}
+              class="button button--primary fs-48"
+            >
+              {{- section.settings.button_label | escape -}}
+            </a>
+        {%- endif -%}
+  </div>
+  <div>
+    {{ section.settings.custom_liquid }}
+  </div>
+</div>
+
+<style>
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+      padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+    }
+
+    @media screen and (min-width: 750px) {
+      .section-{{ section.id }}-padding {
+        padding-top: {{ section.settings.padding_top }}px;
+        padding-bottom: {{ section.settings.padding_bottom }}px;
+      }
+    }
+    .ww_section_title h2{
+     text-align: center;
+     font-weight: 900;
+  font-size: 3rem;
+  }
+
+  .rtnu-nutritional-highlights {
+    align-items: center;
+    background: var(--nutritionalHighlightsBg);
+  justify-content: center;
+    display: flex;
+    margin-top: 0px;
+    min-height: auto;
+    padding: 0px 0 0px;
+    position: relative;
+  }
+
+  .rtnu-nutritional-highlights .section-curve {
+    height: auto;
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 0;
+    transform: translateY(-99%);
+    width: 100%;
+  }
+
+  .rtnu-nutritional-highlights .nutritional-highlights__bg {
+    left: 50%;
+    min-height: 300px;
+    -o-object-fit: cover;
+    object-fit: cover;
+    position: absolute;
+    max-width: 400px;
+    border-radius: 40px;
+    border: 3px solid black;
+    top: 0;
+    transform: translateX(-50%);
+  }
+
+  .rtnu-nutritional-highlights .rtnu-grid {
+    display: grid;
+    column-gap: 500px;
+    grid-template-columns: 1fr;
+    justify-content: flex-end;
+  }
+
+  .rtnu-nutritional-highlights h3 {
+    color: black;
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 4rem;
+    margin-bottom: 1.2rem;
+    text-align: center;
+  }
+
+  .rtnu-nutritional-highlights p {
+    color: var(--color-brand-green);
+    font-size: 1.3em;
+    font-weight: 400;
+    letter-spacing: 0.1px;
+    line-height: 2.4rem;
+    padding: 0 24px;
+    text-align: center;
+  }
+
+  @media screen and (min-width: 300px) {
+    .rtnu-nutritional-highlights {
+      padding: 390px 0 0px;
+  margin: 0px;
+  }
+  .ww_section_title {
+  margin: 10px;
+  }
+
+    .rtnu-nutritional-highlights .nutritional-highlights__bg {
+      height: 300px;
+      width: 100%;
+    }
+  }
+
+  @media screen and (min-width: 1130px) {
+    .rtnu-nutritional-highlights .rtnu-grid {
+      grid-template-columns: repeat(2, 324px);
+
+    }
+  }
+
+  @media screen and (min-width: 1130px) {
+    .rtnu-nutritional-highlights {
+      margin-top: 0px;
+      min-height: -moz-min-content;
+      min-height: min-content;
+      padding: 104px 0;
+      position: relative;
+  grid-gap: 10px;
+    }
+
+    .rtnu-nutritional-highlights .nutritional-highlights__bg {
+      height: 100%;
+      min-height: 650px;
+      width: 100%;
+
+    }
+
+    .rtnu-nutritional-highlights .rtnu-grid {
+      justify-content: space-between;
+    }
+
+    .rtnu-nutritional-highlights h3 {
+      text-align: initial;
+    }
+
+    .rtnu-nutritional-highlights p {
+      font-size: 1.7rem;
+      line-height: 2.4rem;
+      padding: 0;
+      text-align: initial;
+    }
+
+    .rtnu-nutritional-highlights .rtnu-grid__item:nth-child(odd) h3,
+    .rtnu-nutritional-highlights .rtnu-grid__item:nth-child(odd) p {
+      text-align: right;
+    }
+  }
+  .fs-64 {
+    font-size: 6.4rem!important;
+  }
+  .fs-2 {
+    font-size: 2rem!important;
+  }
+  .fw-bold {
+    font-weight: bold!important;
+  }
+  .btn-div {
+    padding-top: 4rem;
+    margin-top: 6rem;
+    text-align: center;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "LP 1 Why a Cube",
+  "settings": [
+    {
+    "type": "liquid",
+    "id": "custom_liquid",
+    "label": "t:sections.custom-liquid.settings.custom_liquid.label",
+    "info": "t:sections.custom-liquid.settings.custom_liquid.info"
+  },
+  {
+    "type": "color_scheme",
+    "id": "color_scheme",
+    "label": "t:sections.all.colors.label",
+    "default": "background-1"
+  },
+  {
+    "type": "header",
+    "content": "t:sections.all.padding.section_padding_heading"
+  },
+  {
+    "type": "range",
+    "id": "padding_top",
+    "min": 0,
+    "max": 100,
+    "step": 4,
+    "unit": "px",
+    "label": "t:sections.all.padding.padding_top",
+    "default": 40
+  },
+  {
+    "type": "range",
+    "id": "padding_bottom",
+    "min": 0,
+    "max": 100,
+    "step": 4,
+    "unit": "px",
+    "label": "t:sections.all.padding.padding_bottom",
+    "default": 52
+  },
+    {
+          "type": "text",
+          "id": "button_label",
+          "default": "Try Little Rick",
+          "label": "Button label",
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Button Link"
+        }
+],
+  "presets": [{
+  "name": "LP 1 Why A Cube",
+  "category": "Text"
+}]
+}
+{% endschema %}

@@ -1,0 +1,74 @@
+<div class="lp2-quote" style="background-image: url('{{ section.settings.image | image_url: width: 1000 }}');">
+  <div class="page-width">
+    <div class="row-flex">
+      <h2>{{ section.settings.heading }}</h2>
+    </div>
+  </div>
+</div>
+
+<style>
+  .lp2-quote {
+    /* padding: 8rem 0; */
+    background-size: cover;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+  }
+  .lp2-quote .row-flex {
+    min-height: 100vh;
+    display: flex;
+    flex-wrap: nowrap;
+    flex-direction: row;
+    align-items: center;
+    gap: 2.5rem;
+    justify-content: center;
+  }
+  .lp2-quote h2 {
+    color: #000;
+    font-size: 4.8rem;
+    font-weight: 700;
+    width: 50%;
+    text-align: center;
+    margin-top: 10%;
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 768px) {
+    .lp2-quote {
+      min-height: 23.5vh;
+    }
+    .lp2-quote .row-flex {
+      min-height: auto;
+      height: auto;
+    }
+    .lp2-quote h2 {
+      width: 55%;
+      font-size: 2rem;
+      margin-top: 24%;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "LP2 2 Quote",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "“You’ll feel this. That’s the point.”"
+    }
+  ],
+  "presets": [
+    {
+      "name": "LP2 2 Quote",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,1074 @@
+{% doc %}
+  @prompt
+    Give me an ingredient list of 10 ingredients, tabular with an image, heading, and description. Default max-width should be 1000px and should be fully responsive down to lowest mobile screen sizes., no it should be tabular, with tabs to show each ingredient. Also, please have nice animations for each part, like on scroll and click etc., The width and margin / padding settings aren't working, please make sure that any changes I make there are actually applied. Also please respect theme spacing so there's no overlap between the section and others., man you have this as full width, I don't want full width!! come on, the max width setting you have isn't working!! and I want margins or padding also so it's not end to end on mobile
+
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-ingredient-tabs-container-{{ ai_gen_id }} {
+    width: 100%;
+    padding: 0 {{ block.settings.horizontal_margin }}px;
+    margin: {{ block.settings.vertical_margin }}px 0;
+  }
+
+  .ai-ingredient-tabs-{{ ai_gen_id }} {
+    max-width: {{ block.settings.max_width }}px;
+    margin: 0 auto;
+    padding: {{ block.settings.section_padding }}px;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: ai-fade-in-up-{{ ai_gen_id }} 0.8s ease-out forwards;
+  }
+
+  @keyframes ai-fade-in-up-{{ ai_gen_id }} {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .ai-ingredient-tabs__header-{{ ai_gen_id }} {
+    text-align: {{ block.settings.text_alignment }};
+    margin-bottom: {{ block.settings.header_spacing }}px;
+  }
+
+  .ai-ingredient-tabs__title-{{ ai_gen_id }} {
+    color: {{ block.settings.heading_color }};
+    font-size: {{ block.settings.heading_size }}px;
+    margin: 0 0 {{ block.settings.title_spacing }}px 0;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: ai-fade-in-up-{{ ai_gen_id }} 0.6s ease-out 0.2s forwards;
+  }
+
+  .ai-ingredient-tabs__subtitle-{{ ai_gen_id }} {
+    color: {{ block.settings.text_color }};
+    font-size: {{ block.settings.subtitle_size }}px;
+    margin: 0;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: ai-fade-in-up-{{ ai_gen_id }} 0.6s ease-out 0.4s forwards;
+  }
+
+  .ai-ingredient-tabs__nav-{{ ai_gen_id }} {
+    display: flex;
+    flex-wrap: wrap;
+    gap: {{ block.settings.tab_spacing }}px;
+    margin-bottom: {{ block.settings.content_spacing }}px;
+    border-bottom: 2px solid {{ block.settings.border_color }};
+    padding-bottom: 0;
+    justify-content: {{ block.settings.tab_alignment }};
+  }
+
+  .ai-ingredient-tabs__tab-{{ ai_gen_id }} {
+    background: none;
+    border: none;
+    padding: {{ block.settings.tab_padding }}px {{ block.settings.tab_padding | times: 1.5 }}px;
+    cursor: pointer;
+    font-size: {{ block.settings.tab_text_size }}px;
+    color: {{ block.settings.tab_inactive_color }};
+    border-bottom: 3px solid transparent;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  .ai-ingredient-tabs__tab-{{ ai_gen_id }}:nth-child(1) { animation: ai-fade-in-up-{{ ai_gen_id }} 0.4s ease-out 0.6s forwards; }
+  .ai-ingredient-tabs__tab-{{ ai_gen_id }}:nth-child(2) { animation: ai-fade-in-up-{{ ai_gen_id }} 0.4s ease-out 0.7s forwards; }
+  .ai-ingredient-tabs__tab-{{ ai_gen_id }}:nth-child(3) { animation: ai-fade-in-up-{{ ai_gen_id }} 0.4s ease-out 0.8s forwards; }
+  .ai-ingredient-tabs__tab-{{ ai_gen_id }}:nth-child(4) { animation: ai-fade-in-up-{{ ai_gen_id }} 0.4s ease-out 0.9s forwards; }
+  .ai-ingredient-tabs__tab-{{ ai_gen_id }}:nth-child(5) { animation: ai-fade-in-up-{{ ai_gen_id }} 0.4s ease-out 1s forwards; }
+  .ai-ingredient-tabs__tab-{{ ai_gen_id }}:nth-child(6) { animation: ai-fade-in-up-{{ ai_gen_id }} 0.4s ease-out 1.1s forwards; }
+  .ai-ingredient-tabs__tab-{{ ai_gen_id }}:nth-child(7) { animation: ai-fade-in-up-{{ ai_gen_id }} 0.4s ease-out 1.2s forwards; }
+  .ai-ingredient-tabs__tab-{{ ai_gen_id }}:nth-child(8) { animation: ai-fade-in-up-{{ ai_gen_id }} 0.4s ease-out 1.3s forwards; }
+  .ai-ingredient-tabs__tab-{{ ai_gen_id }}:nth-child(9) { animation: ai-fade-in-up-{{ ai_gen_id }} 0.4s ease-out 1.4s forwards; }
+  .ai-ingredient-tabs__tab-{{ ai_gen_id }}:nth-child(10) { animation: ai-fade-in-up-{{ ai_gen_id }} 0.4s ease-out 1.5s forwards; }
+
+  .ai-ingredient-tabs__tab-{{ ai_gen_id }}::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s ease;
+  }
+
+  .ai-ingredient-tabs__tab-{{ ai_gen_id }}:hover::before {
+    left: 100%;
+  }
+
+  .ai-ingredient-tabs__tab-{{ ai_gen_id }}:hover {
+    color: {{ block.settings.tab_hover_color }};
+    transform: translateY(-2px);
+  }
+
+  .ai-ingredient-tabs__tab-{{ ai_gen_id }}.active {
+    color: {{ block.settings.tab_active_color }};
+    border-bottom-color: {{ block.settings.tab_active_border }};
+    transform: translateY(-2px);
+  }
+
+  .ai-ingredient-tabs__content-{{ ai_gen_id }} {
+    position: relative;
+    min-height: {{ block.settings.content_min_height }}px;
+  }
+
+  .ai-ingredient-tabs__panel-{{ ai_gen_id }} {
+    display: none;
+    background-color: {{ block.settings.panel_background }};
+    border-radius: {{ block.settings.border_radius }}px;
+    padding: {{ block.settings.panel_padding }}px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.4s ease;
+  }
+
+  .ai-ingredient-tabs__panel-{{ ai_gen_id }}.active {
+    display: flex;
+    opacity: 1;
+    transform: translateY(0);
+    animation: ai-panel-slide-in-{{ ai_gen_id }} 0.5s ease-out forwards;
+  }
+
+  @keyframes ai-panel-slide-in-{{ ai_gen_id }} {
+    from {
+      opacity: 0;
+      transform: translateY(20px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  .ai-ingredient-tabs__image-section-{{ ai_gen_id }} {
+    flex: 0 0 {{ block.settings.image_width }}px;
+    margin-right: {{ block.settings.content_gap }}px;
+  }
+
+  .ai-ingredient-tabs__image-wrapper-{{ ai_gen_id }} {
+    width: {{ block.settings.image_width }}px;
+    height: {{ block.settings.image_height }}px;
+    border-radius: {{ block.settings.image_border_radius }}px;
+    overflow: hidden;
+    background-color: #f4f4f4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transform: scale(0.9);
+    transition: transform 0.3s ease;
+  }
+
+  .ai-ingredient-tabs__panel-{{ ai_gen_id }}.active .ai-ingredient-tabs__image-wrapper-{{ ai_gen_id }} {
+    transform: scale(1);
+    animation: ai-image-zoom-{{ ai_gen_id }} 0.6s ease-out 0.2s both;
+  }
+
+  @keyframes ai-image-zoom-{{ ai_gen_id }} {
+    from {
+      transform: scale(0.8);
+      opacity: 0;
+    }
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  .ai-ingredient-tabs__image-wrapper-{{ ai_gen_id }} img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+
+  .ai-ingredient-tabs__image-wrapper-{{ ai_gen_id }}:hover img {
+    transform: scale(1.05);
+  }
+
+  .ai-ingredient-tabs__image-wrapper-{{ ai_gen_id }} svg {
+    width: 60%;
+    height: 60%;
+    opacity: 0.3;
+  }
+
+  .ai-ingredient-tabs__text-section-{{ ai_gen_id }} {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .ai-ingredient-tabs__ingredient-name-{{ ai_gen_id }} {
+    font-size: {{ block.settings.ingredient_name_size }}px;
+    font-weight: 600;
+    color: {{ block.settings.ingredient_name_color }};
+    margin: 0 0 {{ block.settings.name_spacing }}px 0;
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+
+  .ai-ingredient-tabs__panel-{{ ai_gen_id }}.active .ai-ingredient-tabs__ingredient-name-{{ ai_gen_id }} {
+    animation: ai-slide-in-left-{{ ai_gen_id }} 0.5s ease-out 0.3s forwards;
+  }
+
+  @keyframes ai-slide-in-left-{{ ai_gen_id }} {
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  .ai-ingredient-tabs__description-{{ ai_gen_id }} {
+    color: {{ block.settings.text_color }};
+    font-size: {{ block.settings.description_size }}px;
+    line-height: 1.6;
+    margin: 0;
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+
+  .ai-ingredient-tabs__panel-{{ ai_gen_id }}.active .ai-ingredient-tabs__description-{{ ai_gen_id }} {
+    animation: ai-slide-in-left-{{ ai_gen_id }} 0.5s ease-out 0.4s forwards;
+  }
+
+  .ai-ingredient-tabs__empty-state-{{ ai_gen_id }} {
+    text-align: center;
+    color: #999;
+    font-style: italic;
+    padding: {{ block.settings.panel_padding }}px;
+  }
+
+  @media screen and (max-width: 768px) {
+    .ai-ingredient-tabs-container-{{ ai_gen_id }} {
+      padding: 0 {{ block.settings.horizontal_margin | times: 0.8 }}px;
+    }
+
+    .ai-ingredient-tabs-{{ ai_gen_id }} {
+      padding: {{ block.settings.section_padding | times: 0.7 }}px;
+    }
+
+    .ai-ingredient-tabs__title-{{ ai_gen_id }} {
+      font-size: {{ block.settings.heading_size | times: 0.8 }}px;
+    }
+
+    .ai-ingredient-tabs__nav-{{ ai_gen_id }} {
+      justify-content: center;
+      gap: {{ block.settings.tab_spacing | times: 0.8 }}px;
+    }
+
+    .ai-ingredient-tabs__tab-{{ ai_gen_id }} {
+      font-size: {{ block.settings.tab_text_size | times: 0.9 }}px;
+      padding: {{ block.settings.tab_padding | times: 0.8 }}px {{ block.settings.tab_padding | times: 1.2 }}px;
+    }
+
+    .ai-ingredient-tabs__panel-{{ ai_gen_id }} {
+      flex-direction: column;
+      padding: {{ block.settings.panel_padding | times: 0.8 }}px;
+    }
+
+    .ai-ingredient-tabs__image-section-{{ ai_gen_id }} {
+      flex: none;
+      margin-right: 0;
+      margin-bottom: {{ block.settings.content_gap | times: 0.8 }}px;
+      align-self: center;
+    }
+
+    .ai-ingredient-tabs__image-wrapper-{{ ai_gen_id }} {
+      width: {{ block.settings.image_width | times: 0.8 }}px;
+      height: {{ block.settings.image_height | times: 0.8 }}px;
+    }
+
+    .ai-ingredient-tabs__ingredient-name-{{ ai_gen_id }} {
+      font-size: {{ block.settings.ingredient_name_size | times: 0.9 }}px;
+      text-align: center;
+    }
+
+    .ai-ingredient-tabs__description-{{ ai_gen_id }} {
+      font-size: {{ block.settings.description_size | times: 0.9 }}px;
+      text-align: center;
+    }
+  }
+
+  @media screen and (max-width: 480px) {
+    .ai-ingredient-tabs-container-{{ ai_gen_id }} {
+      padding: 0 {{ block.settings.horizontal_margin | times: 0.6 }}px;
+    }
+
+    .ai-ingredient-tabs-{{ ai_gen_id }} {
+      padding: {{ block.settings.section_padding | times: 0.5 }}px;
+    }
+
+    .ai-ingredient-tabs__nav-{{ ai_gen_id }} {
+      gap: {{ block.settings.tab_spacing | times: 0.5 }}px;
+    }
+
+    .ai-ingredient-tabs__tab-{{ ai_gen_id }} {
+      font-size: {{ block.settings.tab_text_size | times: 0.8 }}px;
+      padding: {{ block.settings.tab_padding | times: 0.6 }}px {{ block.settings.tab_padding }}px;
+    }
+
+    .ai-ingredient-tabs__panel-{{ ai_gen_id }} {
+      padding: {{ block.settings.panel_padding | times: 0.6 }}px;
+    }
+
+    .ai-ingredient-tabs__image-wrapper-{{ ai_gen_id }} {
+      width: {{ block.settings.image_width | times: 0.7 }}px;
+      height: {{ block.settings.image_height | times: 0.7 }}px;
+    }
+  }
+{% endstyle %}
+
+<div class="ai-ingredient-tabs-container-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  <ingredient-tabs-{{ ai_gen_id }} class="ai-ingredient-tabs-{{ ai_gen_id }}">
+    {% if block.settings.section_title != blank or block.settings.section_subtitle != blank %}
+      <div class="ai-ingredient-tabs__header-{{ ai_gen_id }}">
+        {% if block.settings.section_title != blank %}
+          <h2 class="ai-ingredient-tabs__title-{{ ai_gen_id }}">{{ block.settings.section_title }}</h2>
+        {% endif %}
+        {% if block.settings.section_subtitle != blank %}
+          <p class="ai-ingredient-tabs__subtitle-{{ ai_gen_id }}">{{ block.settings.section_subtitle }}</p>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    <div class="ai-ingredient-tabs__nav-{{ ai_gen_id }}" role="tablist">
+      {% for i in (1..10) %}
+        {% liquid
+          assign ingredient_name_key = 'ingredient_' | append: i | append: '_name'
+          assign ingredient_name = block.settings[ingredient_name_key]
+        %}
+        <button
+          class="ai-ingredient-tabs__tab-{{ ai_gen_id }} {% if i == 1 %}active{% endif %}"
+          role="tab"
+          aria-selected="{% if i == 1 %}true{% else %}false{% endif %}"
+          aria-controls="ai-ingredient-panel-{{ ai_gen_id }}-{{ i }}"
+          data-tab="{{ i }}"
+        >
+          {% if ingredient_name != blank %}
+            {{ ingredient_name }}
+          {% else %}
+            Ingredient {{ i }}
+          {% endif %}
+        </button>
+      {% endfor %}
+    </div>
+
+    <div class="ai-ingredient-tabs__content-{{ ai_gen_id }}">
+      {% for i in (1..10) %}
+        {% liquid
+          assign ingredient_name_key = 'ingredient_' | append: i | append: '_name'
+          assign ingredient_description_key = 'ingredient_' | append: i | append: '_description'
+          assign ingredient_image_key = 'ingredient_' | append: i | append: '_image'
+          
+          assign ingredient_name = block.settings[ingredient_name_key]
+          assign ingredient_description = block.settings[ingredient_description_key]
+          assign ingredient_image = block.settings[ingredient_image_key]
+        %}
+        
+        <div
+          class="ai-ingredient-tabs__panel-{{ ai_gen_id }} {% if i == 1 %}active{% endif %}"
+          role="tabpanel"
+          id="ai-ingredient-panel-{{ ai_gen_id }}-{{ i }}"
+          aria-labelledby="ai-ingredient-tab-{{ ai_gen_id }}-{{ i }}"
+        >
+          <div class="ai-ingredient-tabs__image-section-{{ ai_gen_id }}">
+            <div class="ai-ingredient-tabs__image-wrapper-{{ ai_gen_id }}">
+              {% if ingredient_image %}
+                <img
+                  src="{{ ingredient_image | image_url: width: 400 }}"
+                  alt="{{ ingredient_image.alt | default: ingredient_name | escape }}"
+                  loading="lazy"
+                  width="400"
+                  height="400"
+                >
+              {% else %}
+                {{ 'image' | placeholder_svg_tag }}
+              {% endif %}
+            </div>
+          </div>
+          
+          <div class="ai-ingredient-tabs__text-section-{{ ai_gen_id }}">
+            <h3 class="ai-ingredient-tabs__ingredient-name-{{ ai_gen_id }}">
+              {% if ingredient_name != blank %}
+                {{ ingredient_name }}
+              {% else %}
+                Ingredient {{ i }}
+              {% endif %}
+            </h3>
+            <p class="ai-ingredient-tabs__description-{{ ai_gen_id }}">
+              {% if ingredient_description != blank %}
+                {{ ingredient_description }}
+              {% else %}
+                Add a description for this ingredient to highlight its benefits and properties.
+              {% endif %}
+            </p>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </ingredient-tabs-{{ ai_gen_id }}>
+</div>
+
+<script>
+  (function() {
+    class IngredientTabs{{ ai_gen_id }} extends HTMLElement {
+      constructor() {
+        super();
+        this.tabs = [];
+        this.panels = [];
+        this.activeIndex = 0;
+      }
+
+      connectedCallback() {
+        this.tabs = this.querySelectorAll('.ai-ingredient-tabs__tab-{{ ai_gen_id }}');
+        this.panels = this.querySelectorAll('.ai-ingredient-tabs__panel-{{ ai_gen_id }}');
+        this.setupEventListeners();
+        this.setupIntersectionObserver();
+      }
+
+      setupEventListeners() {
+        this.tabs.forEach((tab, index) => {
+          tab.addEventListener('click', () => this.switchTab(index));
+          tab.addEventListener('keydown', (e) => this.handleKeydown(e, index));
+        });
+      }
+
+      setupIntersectionObserver() {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.style.animationPlayState = 'running';
+            }
+          });
+        }, { threshold: 0.1 });
+
+        observer.observe(this);
+      }
+
+      switchTab(newIndex) {
+        if (newIndex === this.activeIndex) return;
+
+        const oldPanel = this.panels[this.activeIndex];
+        const newPanel = this.panels[newIndex];
+        const oldTab = this.tabs[this.activeIndex];
+        const newTab = this.tabs[newIndex];
+
+        oldTab.classList.remove('active');
+        oldTab.setAttribute('aria-selected', 'false');
+        oldPanel.classList.remove('active');
+
+        setTimeout(() => {
+          newTab.classList.add('active');
+          newTab.setAttribute('aria-selected', 'true');
+          newPanel.classList.add('active');
+          this.activeIndex = newIndex;
+        }, 100);
+      }
+
+      handleKeydown(e, index) {
+        let newIndex = index;
+        
+        switch(e.key) {
+          case 'ArrowLeft':
+            newIndex = index > 0 ? index - 1 : this.tabs.length - 1;
+            break;
+          case 'ArrowRight':
+            newIndex = index < this.tabs.length - 1 ? index + 1 : 0;
+            break;
+          case 'Home':
+            newIndex = 0;
+            break;
+          case 'End':
+            newIndex = this.tabs.length - 1;
+            break;
+          default:
+            return;
+        }
+        
+        e.preventDefault();
+        this.tabs[newIndex].focus();
+        this.switchTab(newIndex);
+      }
+    }
+
+    customElements.define('ingredient-tabs-{{ ai_gen_id }}', IngredientTabs{{ ai_gen_id }});
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Ingredient tabs",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section settings"
+    },
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "Section title",
+      "default": "Our Premium Ingredients"
+    },
+    {
+      "type": "textarea",
+      "id": "section_subtitle",
+      "label": "Section subtitle",
+      "default": "Discover the natural ingredients that make our products exceptional"
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "Header alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "tab_alignment",
+      "label": "Tab alignment",
+      "options": [
+        {
+          "value": "flex-start",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "flex-end",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "min": 600,
+      "max": 1400,
+      "step": 50,
+      "unit": "px",
+      "label": "Maximum width",
+      "default": 1000
+    },
+    {
+      "type": "range",
+      "id": "horizontal_margin",
+      "min": 16,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "label": "Horizontal margins",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "vertical_margin",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "label": "Vertical margins",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "section_padding",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "label": "Section padding",
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "min": 16,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "label": "Title size",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "subtitle_size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Subtitle size",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "tab_text_size",
+      "min": 12,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "label": "Tab text size",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "ingredient_name_size",
+      "min": 16,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "label": "Ingredient name size",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "description_size",
+      "min": 12,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "label": "Description size",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "title_spacing",
+      "min": 0,
+      "max": 40,
+      "step": 4,
+      "unit": "px",
+      "label": "Title bottom spacing",
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "header_spacing",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "label": "Header bottom spacing",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "tab_spacing",
+      "min": 4,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "label": "Tab spacing",
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "tab_padding",
+      "min": 8,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "label": "Tab padding",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "content_spacing",
+      "min": 16,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "label": "Content top spacing",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "panel_padding",
+      "min": 16,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "label": "Panel padding",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "content_gap",
+      "min": 16,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "label": "Content gap",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "name_spacing",
+      "min": 8,
+      "max": 40,
+      "step": 4,
+      "unit": "px",
+      "label": "Name bottom spacing",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "content_min_height",
+      "min": 200,
+      "max": 600,
+      "step": 20,
+      "unit": "px",
+      "label": "Content minimum height",
+      "default": 300
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "min": 0,
+      "max": 20,
+      "step": 2,
+      "unit": "px",
+      "label": "Border radius",
+      "default": 12
+    },
+    {
+      "type": "header",
+      "content": "Image settings"
+    },
+    {
+      "type": "range",
+      "id": "image_width",
+      "min": 120,
+      "max": 400,
+      "step": 20,
+      "unit": "px",
+      "label": "Image width",
+      "default": 200
+    },
+    {
+      "type": "range",
+      "id": "image_height",
+      "min": 120,
+      "max": 400,
+      "step": 20,
+      "unit": "px",
+      "label": "Image height",
+      "default": 200
+    },
+    {
+      "type": "range",
+      "id": "image_border_radius",
+      "min": 0,
+      "max": 20,
+      "step": 2,
+      "unit": "px",
+      "label": "Image border radius",
+      "default": 8
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Title color",
+      "default": "#1d1d1d"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#666666"
+    },
+    {
+      "type": "color",
+      "id": "ingredient_name_color",
+      "label": "Ingredient name color",
+      "default": "#1d1d1d"
+    },
+    {
+      "type": "color",
+      "id": "panel_background",
+      "label": "Panel background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Border color",
+      "default": "#e0e0e0"
+    },
+    {
+      "type": "color",
+      "id": "tab_inactive_color",
+      "label": "Tab inactive color",
+      "default": "#999999"
+    },
+    {
+      "type": "color",
+      "id": "tab_hover_color",
+      "label": "Tab hover color",
+      "default": "#666666"
+    },
+    {
+      "type": "color",
+      "id": "tab_active_color",
+      "label": "Tab active color",
+      "default": "#1d1d1d"
+    },
+    {
+      "type": "color",
+      "id": "tab_active_border",
+      "label": "Tab active border",
+      "default": "#1d1d1d"
+    },
+    {
+      "type": "header",
+      "content": "Ingredient 1"
+    },
+    {
+      "type": "text",
+      "id": "ingredient_1_name",
+      "label": "Name",
+      "default": "Vitamin C"
+    },
+    {
+      "type": "textarea",
+      "id": "ingredient_1_description",
+      "label": "Description",
+      "default": "A powerful antioxidant that brightens skin and boosts collagen production for a youthful glow."
+    },
+    {
+      "type": "image_picker",
+      "id": "ingredient_1_image",
+      "label": "Image"
+    },
+    {
+      "type": "header",
+      "content": "Ingredient 2"
+    },
+    {
+      "type": "text",
+      "id": "ingredient_2_name",
+      "label": "Name",
+      "default": "Hyaluronic Acid"
+    },
+    {
+      "type": "textarea",
+      "id": "ingredient_2_description",
+      "label": "Description",
+      "default": "Deeply hydrates and plumps skin by holding up to 1000 times its weight in water."
+    },
+    {
+      "type": "image_picker",
+      "id": "ingredient_2_image",
+      "label": "Image"
+    },
+    {
+      "type": "header",
+      "content": "Ingredient 3"
+    },
+    {
+      "type": "text",
+      "id": "ingredient_3_name",
+      "label": "Name",
+      "default": "Retinol"
+    },
+    {
+      "type": "textarea",
+      "id": "ingredient_3_description",
+      "label": "Description",
+      "default": "Promotes cell turnover and reduces fine lines for smoother, more refined skin texture."
+    },
+    {
+      "type": "image_picker",
+      "id": "ingredient_3_image",
+      "label": "Image"
+    },
+    {
+      "type": "header",
+      "content": "Ingredient 4"
+    },
+    {
+      "type": "text",
+      "id": "ingredient_4_name",
+      "label": "Name",
+      "default": "Niacinamide"
+    },
+    {
+      "type": "textarea",
+      "id": "ingredient_4_description",
+      "label": "Description",
+      "default": "Minimizes pores, controls oil production, and improves overall skin tone and texture."
+    },
+    {
+      "type": "image_picker",
+      "id": "ingredient_4_image",
+      "label": "Image"
+    },
+    {
+      "type": "header",
+      "content": "Ingredient 5"
+    },
+    {
+      "type": "text",
+      "id": "ingredient_5_name",
+      "label": "Name",
+      "default": "Peptides"
+    },
+    {
+      "type": "textarea",
+      "id": "ingredient_5_description",
+      "label": "Description",
+      "default": "Stimulates collagen synthesis to firm skin and reduce visible signs of aging."
+    },
+    {
+      "type": "image_picker",
+      "id": "ingredient_5_image",
+      "label": "Image"
+    },
+    {
+      "type": "header",
+      "content": "Ingredient 6"
+    },
+    {
+      "type": "text",
+      "id": "ingredient_6_name",
+      "label": "Name",
+      "default": "Ceramides"
+    },
+    {
+      "type": "textarea",
+      "id": "ingredient_6_description",
+      "label": "Description",
+      "default": "Restores and maintains the skin barrier to lock in moisture and protect against irritants."
+    },
+    {
+      "type": "image_picker",
+      "id": "ingredient_6_image",
+      "label": "Image"
+    },
+    {
+      "type": "header",
+      "content": "Ingredient 7"
+    },
+    {
+      "type": "text",
+      "id": "ingredient_7_name",
+      "label": "Name",
+      "default": "Alpha Hydroxy Acids"
+    },
+    {
+      "type": "textarea",
+      "id": "ingredient_7_description",
+      "label": "Description",
+      "default": "Gently exfoliates dead skin cells to reveal brighter, smoother, more radiant skin."
+    },
+    {
+      "type": "image_picker",
+      "id": "ingredient_7_image",
+      "label": "Image"
+    },
+    {
+      "type": "header",
+      "content": "Ingredient 8"
+    },
+    {
+      "type": "text",
+      "id": "ingredient_8_name",
+      "label": "Name",
+      "default": "Zinc Oxide"
+    },
+    {
+      "type": "textarea",
+      "id": "ingredient_8_description",
+      "label": "Description",
+      "default": "Provides broad-spectrum UV protection while being gentle on sensitive skin."
+    },
+    {
+      "type": "image_picker",
+      "id": "ingredient_8_image",
+      "label": "Image"
+    },
+    {
+      "type": "header",
+      "content": "Ingredient 9"
+    },
+    {
+      "type": "text",
+      "id": "ingredient_9_name",
+      "label": "Name",
+      "default": "Squalane"
+    },
+    {
+      "type": "textarea",
+      "id": "ingredient_9_description",
+      "label": "Description",
+      "default": "Lightweight moisturizer that mimics skin's natural oils for deep hydration without clogging pores."
+    },
+    {
+      "type": "image_picker",
+      "id": "ingredient_9_image",
+      "label": "Image"
+    },
+    {
+      "type": "header",
+      "content": "Ingredient 10"
+    },
+    {
+      "type": "text",
+      "id": "ingredient_10_name",
+      "label": "Name",
+      "default": "Green Tea Extract"
+    },
+    {
+      "type": "textarea",
+      "id": "ingredient_10_description",
+      "label": "Description",
+      "default": "Rich in antioxidants that soothe inflammation and protect against environmental damage."
+    },
+    {
+      "type": "image_picker",
+      "id": "ingredient_10_image",
+      "label": "Image"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Ingredient tabs"
+    }
+  ],
+  "tag": null
+}
+{% endschema %}

@@ -1,0 +1,159 @@
+<div class="lp2-why">
+  <div class="page-width">
+    <div class="row-flex">
+      <div class="col-5">
+        {% if section.settings.image %}
+          <img src="{{ section.settings.image |  img_url: 'master' }}" class="img5" alt="Little Rick Drink">
+        {% endif %}
+        <div class="box-black">
+          <img src="https://cdn.shopify.com/s/files/1/0648/6835/2150/files/Group_21.webp?v=1753005847" alt="5 stars rating">
+          {{ section.settings.paragraph }}
+        </div>
+      </div>
+      <div class="col-7">
+        <div class="box-gray">
+          <h2>{{ section.settings.heading }}</h2>
+          <ul class="lp2-why-list">
+            {% for block in section.blocks %}
+              <li>
+                <span class="bullet">◎</span>
+                {{ block.settings.bullet_text }}
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .lp2-why {
+    padding: 8rem 0;
+  }
+  .lp2-why .row-flex {
+    display: flex;
+    flex-wrap: nowrap;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 2.5rem;
+  }
+  .lp2-why .col-7 {
+    width: 58.3333%;
+    height: -webkit-fill-available;
+  }
+  .lp2-why .col-5 {
+    width: 41.6667%;
+  }
+  .lp2-why .img5 {
+    width: 100%;
+    max-width: 100%;
+    margin: auto;
+    display: block;
+    height: auto;
+    margin-bottom: 2.5rem;
+  }
+  .lp2-why .box-black {
+    background: #EFF0F5;
+    border-radius: 1.6rem;
+    padding: 2rem;
+  }
+  .lp2-why .box-black p {
+    color: #000;
+    font-size: 1.4rem;
+  }
+  .lp2-why .box-gray {
+    background: #000;
+    border-radius: 1.6rem;
+    padding: 4rem 6rem;
+    height: 100%;
+  }
+  .lp2-why .box-gray h2 {
+    color: #fff;
+    font-size: 3.4rem;
+    font-weight: 700;
+    align-content: center;
+  }
+  .lp2-why-list {
+    list-style: none;
+    padding: 0;
+    margin: 2rem 0 0;
+  }
+  .lp2-why-list li {
+    display: flex;
+    align-items: flex-start;
+    font-size: 1.6rem;
+    margin-bottom: 3rem;
+    color: #fff;
+    line-height: 2rem;
+  }
+  .lp2-why-list .bullet {
+    color: #fff;
+    margin-right: 1rem;
+    font-size: 1.6rem;
+    line-height: 2rem;
+  }
+  .lp2-why-list p {
+    margin: 0;
+  }
+  @media (max-width: 768px) {
+   .lp2-why .col-5, .lp2-why .col-7 {
+      width: 100%;
+    }
+    .lp2-why .box-gray {
+      padding: 2rem;
+    }
+
+    /*Added for responsiveness - delete only if it overrides other css files*/
+    .lp2-why .row-flex {
+      flex-direction: column;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "LP2 Why Little Rick",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "richtext",
+      "id": "paragraph",
+      "label": "Paragraph Black Box",
+      "default": "<p>I drank it while scrolling emails. Then noticed I wasn’t spiraling. That never happens. Ordered the 6-pack the same night.</p><p>Verified US customer</p>"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Why Little Rick Actually Works (Instead of Faking It)"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "bullet",
+      "name": "Bullet Point",
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "bullet_text",
+          "label": "Bullet Text",
+          "default": "<p>Add your point here.</p>"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 15,
+  "presets": [
+    {
+      "name": "LP2 Why Little Rick",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}
+
