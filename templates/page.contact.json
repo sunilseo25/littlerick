@@ -1,0 +1,56 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "contact-form": {
+      "type": "contact-form",
+      "settings": {
+        "contact_style": "column",
+        "image": "shopify://shop_images/Gemini_Generated_Image_1mjyj81mjyj81mjy.png",
+        "image_height": "adapt",
+        "hide_image": false,
+        "caption": "Get in Touch",
+        "text_style": "caption-with-letter-spacing",
+        "text_size": "medium",
+        "heading": "",
+        "heading_size": "large",
+        "heading_style": "default",
+        "heading_tag": "h2",
+        "text": "<p>Whether you’ve got a question, stockist request, or just want to say hey — we’d love to hear from you. Fill out the form and we’ll get back to you soon.</p>",
+        "button_label_1": "",
+        "button_link_1": "",
+        "open_new_tab_1": false,
+        "button_style_secondary_1": false,
+        "full_width": false,
+        "hide_phone_field": false,
+        "color_scheme": "option-2",
+        "color_scheme_1": "",
+        "padding_top": 0,
+        "padding_bottom": 72,
+        "ignore_spacing": false,
+        "image_height_mobile": "small",
+        "margin_spacing": "negative",
+        "margin_top": 0
+      }
+    }
+  },
+  "order": [
+    "main",
+    "contact-form"
+  ]
+}

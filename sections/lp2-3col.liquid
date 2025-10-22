@@ -1,0 +1,112 @@
+<div class="lp2-3col">
+  <div class="page-width">
+    <div class="row-flex">
+      <div class="col-4">
+        <h2>{{ section.settings.heading }}</h2>
+        {{ section.settings.paragraph }}
+      </div>
+      <div class="col-4 image-col">
+        {% if section.settings.image %}
+          <img src="{{ section.settings.image | image_url: width: 1000 }}" class="" alt="Spinning Little Rick can." width="483" height="483">
+        {% endif %}
+      </div>
+      <div class="col-4">
+        {{ section.settings.paragraph_2 }}
+        <div class="banner__buttons">
+            <a href="{{ section.settings.cta_link }}" class="button button--primary">Try one. We’ll wait.</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .lp2-3col {
+    padding: 8rem 0;
+  }
+  .lp2-3col .row-flex {
+    display: flex;
+    flex-wrap: nowrap;
+    flex-direction: row;
+    align-items: center;
+    gap: 2.5rem;
+  }
+  .lp2-3col .row-flex.reverse {
+    flex-direction: row-reverse;
+  }
+  .lp2-3col .col-4 {
+    width: 33%;
+  }
+  .lp2-3col h2 {
+    color: #000;
+    font-size: 3.4rem;
+    font-weight: 700;
+  }
+  .lp2-3col .image-col img {
+    max-width: 100%;
+    height: auto;
+    margin: auto;
+    display: block;
+  }
+  .lp2-3col .button {
+    font-size: 1.8rem;
+    font-weight: 700;
+  }
+  @media (max-width: 768px) {
+    .lp2-3col .col-4 {
+      width: 100%;
+    }
+    .lp2-3col .button {
+      padding: 2rem;
+      text-align: center;
+    }
+    
+    /*Added for responsiveness - delete only if it overrides other css files*/
+    .lp2-3col .row-flex {
+      flex-direction: column;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "LP2 3 Col",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Your First Sip (This Part’s Personal)"
+    },
+    {
+      "type": "richtext",
+      "id": "paragraph",
+      "label": "Paragraph Left",
+      "default": "<p>You’re fried.</p><p>Mentally, maybe physically.</p><p>You pop the tab and expect nothing (you’ve been burned before).</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "paragraph_2",
+      "label": "Paragraph Right",
+      "default": "<p>But then the background noise — that frantic internal buzz — starts to flatten.</p><p>Not knocked out. Not sleepy. Just... off the ledge.</p><p>Little Rick is the one your nervous system remembers.</p><p>First sip hits. Second sip lands.</p>"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "CTA Link",
+      "default": "/collections/all"
+    }
+  ],
+  "presets": [
+    {
+      "name": "LP2 3 Col",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}

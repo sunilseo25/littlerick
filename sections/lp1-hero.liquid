@@ -1,0 +1,159 @@
+<div class="two-col-section" style="background-image: url('{{ section.settings.background_image | image_url: width: 1920 }}');">
+  <div class="page-width">
+    <div class="row-flex">
+      <div class="col-6 image-col">
+        {% if section.settings.left_image %}
+          <img src="{{ section.settings.left_image | image_url: width: 1000 }}" alt="{{ section.settings.heading }}">
+        {% endif %}
+      </div>
+      <div class="col-6">
+          <h1 class="text-white">{{ section.settings.heading }}</h1>
+          <p class="text-white lead">{{ section.settings.text }}</p>
+      </div>
+    </div>
+  </div>
+  <div class="row-flex black-bar">
+    <div class="col-6 col-65">
+        <h2 class="tl">{{ section.settings.our_brand }}</h2>
+    </div>
+    <div class="vs-circle">
+        <div class="vs-text">VS.</div>
+    </div>
+    <div class="col-6 col-65">
+        <h2 class="tr">{{ section.settings.competitor_brand }}</h2>
+    </div>
+  </div>
+</div>
+
+<style>
+  .two-col-section {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding: 8rem 0;
+  }
+
+  /*uncommented to display properly on flux theme*/
+  .row-flex {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .col-6 {
+    width: 50%;
+  }
+  .image-col img {
+    max-width: 100%;
+    height: auto;
+  }
+  .text-white {
+    color: #fff;
+  }
+  .lead {
+    font-size: 1.8rem;
+  }
+  .black-bar {
+    background: #000;
+    margin-top: 3rem;
+    margin-bottom: 6rem;
+  }
+  .black-bar h2 {
+    color: #fff;
+    font-size: 6rem;
+    text-align: center;
+    margin: 1rem 0 2rem 0;
+  }
+  .vs-circle {
+    position: absolute;
+    background: #fff;
+    border-radius: 50%;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: .9rem;
+    width: 18rem;
+    height: 18rem;
+  }
+  .vs-text {
+    font-size: 12rem;
+    color: #000;
+    line-height: 16rem;
+  }
+  @media (max-width: 768px) {
+    .col-6 {
+      width: 100%;
+    }
+    .col-65 {
+    width: 50%!important;
+  }
+    .vs-circle {
+    width: 8rem;
+    height: 8rem;
+  }
+  .vs-text {
+    font-size: 4.5rem;
+    line-height: 5.5rem;
+  }
+    .black-bar {
+      margin-top: 2rem;
+    margin-bottom: 2rem;
+  }
+  .black-bar h2 {
+    font-size: 3rem;
+    margin: 1rem;
+  }
+    .tl {
+      text-align: left!important;
+    }
+    .tr {
+      text-align: right!important;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "LP 1 Hero",
+  "settings": [
+    {
+      "type": "text",
+      "id": "our_brand",
+      "label": "Our name",
+      "default": "LittleRick"
+    },
+    {
+      "type": "text",
+      "id": "competitor_brand",
+      "label": "Competitor's name",
+      "default": "Competitor"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "left_image",
+      "label": "Left Column Image"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Section Heading"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "This is the description text for this section."
+    }
+  ],
+  "presets": [
+    {
+      "name": "LP 1 Hero",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}

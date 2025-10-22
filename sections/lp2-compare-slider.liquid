@@ -1,0 +1,161 @@
+<div class="lp2-compare-slider">
+  <div class="page-width">
+    <h2>How Do We Compare?</h2>
+
+    <div class="swiper compare-swiper">
+      <div class="swiper-wrapper">
+        {% for block in section.blocks %}
+          <a href="{{ section.settings.box_link }}" class="swiper-slide compare-slide">
+            <div class="compare-box">
+              <div class="compare-logos">
+                <img src="{{ block.settings.brand_1_logo | img_url: 'medium' }}" alt="Brand 1">
+                <hr>
+                <img src="https://cdn.shopify.com/s/files/1/0648/6835/2150/files/image_25.png?v=1753013113" width="67" height="68" alt="Little Rick Logo">
+              </div>
+              <p class="compare-caption">{{ block.settings.caption }} Vs Little Rick</p>
+            </div>
+          </a>
+        {% endfor %}
+      </div>
+      <div class="compare-nav-buttons">
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-button-next"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+{% stylesheet %}
+  /* .lp2-compare-slider {
+    padding: 8rem 0;
+  } */
+  .lp2-compare-slider h2 {
+    color: #000;
+    font-size: 4.8rem;
+    font-weight: 700;
+  }
+  .lp2-compare-slider .compare-box {
+    background: #EFF0F5;
+    border-radius: 1.6rem;
+    padding: 1rem;
+    text-align: center;
+  }
+  .lp2-compare-slider .compare-logos {
+    background: #fff;
+    border-radius: 1.2rem;
+    padding: 4rem 2rem;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+  }
+  .lp2-compare-slider .compare-caption {
+    color: #000;
+    font-size: 1.4rem;
+    font-weight: 500;
+  }
+  .lp2-compare-slider hr {
+    border: none;
+    border-left: 1px solid rgba(0,0,0,.13);
+    height: 4rem;
+    margin: 0;
+  }
+  .lp2-compare-slider .swiper-button-prev,
+  .lp2-compare-slider .swiper-button-next {
+    width: 36px;
+    height: 36px;
+    background-color: #fff;
+    border: 2px solid #000;
+    border-radius: 50%;
+    display: inline-flex!important;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    position: relative; /* disables Swiper default positioning */
+    top: auto;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    margin: 0 6px;
+    z-index: 1;
+  }
+  .lp2-compare-slider .swiper-button-prev::after,
+  .lp2-compare-slider .swiper-button-next::after {
+    font-size: 14px;
+    color: #000;
+    font-weight: bold;
+  }
+  .lp2-compare-slider .swiper-button-prev::after {
+    content: '←';
+  }
+  .lp2-compare-slider .swiper-button-next::after {
+    content: '→';
+  }
+  .lp2-compare-slider .compare-nav-buttons {
+    display: flex;
+    margin-top: 1.5rem;
+  }
+{% endstylesheet %}
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    new Swiper(".compare-swiper", {
+      slidesPerView: 1.7,
+      spaceBetween: 20,
+      // loop: true,
+      navigation: {
+        nextEl: ".swiper-button-next",
+        prevEl: ".swiper-button-prev"
+      },
+      breakpoints: {
+        768: {
+          slidesPerView: 1.7
+        },
+        1024: {
+          slidesPerView: 4.5
+        }
+      }
+    });
+  });
+</script>
+
+ 
+{% schema %}
+{
+  "name": "LP2 Compare Slider",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "compare_item",
+      "name": "Compare Item",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "brand_1_logo",
+          "label": "Brand 1 Logo"
+        },
+        {
+          "type": "text",
+          "id": "caption",
+          "label": "Caption",
+          "default": "Brand Name"
+        },
+        {
+          "type": "url",
+          "id": "box_link",
+          "label": "Box Link"
+        },
+      ]
+    }
+  ],
+  "max_blocks": 15,
+  "presets": [
+    {
+      "name": "LP2 Compare Slider",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}
