@@ -51,7 +51,7 @@
 
         {%- elsif section.settings.video_url != blank -%}
           <div class="video-bg">
-            {{ section.settings.video_url | video_tag: autoplay: true, loop: true }}
+            {{ section.settings.video_url | video_tag:  loop: true | replace: 'preload="metadata"' , 'class="lazyvideo" preload="none"' }}
           </div>
         
         {%- else -%}

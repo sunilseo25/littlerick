@@ -14,7 +14,8 @@
 
 <div class="{% if section.settings.include_margins %}page-width{% endif %} section-{{ section.id }}-padding">
   {%- for block in section.blocks -%}
-    {% render block %}
+      {% capture appblock %}{% render block %}{% endcapture %}
+      {% if appblock contains 'shoppable-ugc-' %}{{ appblock | replace: '<link href="https:', '<script d-src="https:' | replace: 'as="script" rel="preload">', ' type="load"></script>' | replace: '<script src="https:','<script type="load" d-src="https:' |replace:'js" defer></script>','js"></script>' | replace: '<script>','<script type="load">' }}{% else %}{{ appblock }}{% endif %}
   {%- endfor -%}
 </div>
 

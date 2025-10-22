@@ -1,0 +1,49 @@
+<!-- BEGIN app block: shopify://apps/okendo/blocks/theme-settings/bb689e69-ea70-4661-8fb7-ad24a2e23c29 --><!-- BEGIN app snippet: header-metafields -->
+
+{{ shop.metafields.okendo.ReferralSettings.value | replace: 'type="text/javascript" defer="" src', 'type="load" d-src' }}
+
+{{ shop.metafields.okendo.WidgetPreRenderStyleTags.value }}
+
+{{ shop.metafields.okendo.ThemeHeaderContent.value }}
+
+<!-- END app snippet -->
+<!-- BEGIN app snippet: okendo-reviews-json-ld -->{% if template contains 'product' %}
+<script type="application/ld+json">
+    {
+        "@context": "http://schema.org/",
+        "@type": "Product",
+        "name": "{{ product.title }}",
+        "image": "https:{{ product.featured_image.src | img_url: '450x450' }}",
+        {% if product.description != "" or product.descripton != blank or product.descripton != null %}"description": {{ product.description | strip_html | json }},{% endif %}
+        "mpn": "{{ product.id | json }}",
+        "brand": {
+            "@type": "Brand",
+            "name": "{{ product.vendor }}"
+        },
+        "offers": {
+            "@type": "Offer",
+            "priceCurrency": "{{ cart.currency.iso_code }}",
+            "price": "{{ product.selected_or_first_available_variant.price | divided_by: 100.00 }}",
+            "availability": "{%- if product.selected_or_first_available_variant.available -%}InStock{%- else -%}OutOfStock{%- endif -%}",
+            "seller": {
+                "@type": "Organization",
+                "name": "{{ product.vendor }}"
+            }
+        }
+        
+            ,"aggregateRating": {
+                "@type": "AggregateRating",
+                "ratingValue": "{{ product.metafields.okendo.summaryData.reviewAverageValue }}",
+                "ratingCount": "{{ product.metafields.okendo.summaryData.reviewCount }}"
+            }
+        
+    }
+</script>{% endif %}
+
+<!-- END app snippet -->
+<!-- BEGIN app snippet: widget-plus-initialisation-script -->
+
+<script id="okendo-reviews-script" type="load" d-src="https://d3hw6dc1ow8pp2.cloudfront.net/reviews-widget-plus/js/okendo-reviews.js"></script>
+
+<!-- END app snippet -->
+<!-- END app app block -->
